@@ -1,7 +1,12 @@
 ## Traccia proposta 
 
-- 1. Realizza un programma C che richiede in input un valore intero, visualizza tutti i valori da 1 al valore inserito.
+- 1. Richiedi all'utente un numero intero Y in input, genera Y valori
+random compresi tra 1 e 50.
 
-- 2. Realizza un programma C che richiede in input due valori (v1 e v2), se v2 è maggiore di v1 allora visualizza tutti i valori compresi tra v1 e v2, altrimenti visualizza il messaggio "Serie non disponibile".
+- 2. Richiedi in input un numero Y intero, determina e visualizza tutti i suoi divisori.
 
-- 3. Realizza un programma C che richiede un valore in input, visualizza tutti i valori PARI compresi tra il valore inserito e 100.
+- 3. Come esercizio 2 ma calcola la somma dei divisori e il numero di divisori trovati.
+
+- 4. Genera due numeri r1 r2 random compresi tra 1 e 50, se r1 è minore di r2 visualizza
+tutti i valori dispari tra r1 e r2, se r2 è minore di r1 scambia i due valori e calcola la somma
+di tutti i valori tra r1 e r2.
