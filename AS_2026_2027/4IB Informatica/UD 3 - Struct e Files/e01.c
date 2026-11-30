@@ -1,9 +1,13 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 
 typedef struct{
     int b;      // base del mio shape
     int h;      // altezza del mio shape
 }Shape;
+
+#define DIM 5
 
 int main(){
     Shape figura;       // dichiaro una variabile figura struttura come Shape.
@@ -29,6 +33,25 @@ int main(){
     }
     else{
         printf("Ho in mano un rettangolo, perimetro: %d\n", (figura2.b+figura2.h)*2);
+    }
+    printf("\n\n");
+
+    // sviluppo un piccolo esempio utilizzando un vettore di strutture
+    Shape vettFigure[DIM];  // dichiaro un vettore di 5 elementi di tipo Shape
+    int i;
+    for(i=0; i<DIM; i++){
+        vettFigure[i].b = 1 + rand()%10;
+        vettFigure[i].h = 1 + rand()%10;
+    }
+
+    // visualizzo i dati immessi random e stabilisco se è un rettangolo o un quadrato
+    for(i=0; i<DIM; i++){
+        if(vettFigure[i].b == vettFigure[i].h){
+            printf("Ho un quadrato di dimensioni: %d %d\n",vettFigure[i].b, vettFigure[i].h);
+        }
+        else{
+            printf("Ho un rettangolo di dimensioni: %d %d\n",vettFigure[i].b, vettFigure[i].h);
+        }
     }
 
     return 0;
