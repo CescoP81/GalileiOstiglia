@@ -1,5 +1,5 @@
 /*
-    Creare un programma per memorizzare Umidità e temperatura nelle 24 ore della giornata.
+    Creare un programma per memorizzare Umidità e Temperatura nelle 24 ore della giornata.
     Creare una struttura 'misura' che contiene al suo interno:
     - umid int
     - temp float
