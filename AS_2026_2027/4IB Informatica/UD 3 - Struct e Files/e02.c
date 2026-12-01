@@ -8,9 +8,9 @@
     - umidità random compreso tra 40 e 75
 
     Una volta completata la creazione dei dati proseguire con:
-    - visualizzare i dati di ogni ora.
-    - Calcolare la temperatura media.
-    - Visualizzare l'ora/le ore con l'umidità maggiore.
+    1 visualizzare i dati di ogni ora.
+    2 Calcolare la temperatura media.
+    3 Visualizzare l'ora/le ore con l'umidità maggiore.
 */
 #include <stdio.h>
 #include <stdlib.h>
@@ -26,6 +26,8 @@ typedef struct{
 int main(){
     Misura vettMisure[DIM];
     int i;
+    float sommaTemperature;
+    int maxUmid;
     srand(time(NULL));
 
     // inizializzo le 24 Misure temperatura e umidità
@@ -36,9 +38,31 @@ int main(){
         vettMisure[i].umid = 40 + rand()%(75-40+1);
     }
 
+    // == Punto 1. stampo le misure generate. ==
     for(i=0; i<DIM; i++){
-        printf("Ora %2d: T:%.2f U:%d\n", i+1, vettMisure[i].temp, vettMisure[i].umid);
+        printf("Ora %2d: U:%d T:%.2f\n", i+1, vettMisure[i].umid, vettMisure[i].temp);
     }
 
+    // == Punto 2. temperatura media della giornata. ==
+    sommaTemperature = 0.0;
+    for(i=0; i<DIM; i++){
+        sommaTemperature = sommaTemperature + vettMisure[i].temp;
+    }
+    printf("\nTemperatura media della giornata: %.2f ^C\n", sommaTemperature/DIM);
+
+    // == Punto 3. Visualizzare la/le ora/e con umidità maggiore ==
+    // calcolo l'umidità massima misurata nella giornata.
+    maxUmid = vettMisure[0].umid;
+    for(i=1; i<DIM; i++){
+        if(vettMisure[i].umid > maxUmid)
+            maxUmid = vettMisure[i].umid;
+    }
+    // visualizzo tutte le ore che hanno umidità pari a quella massima, visualizzo anche la temperatura registrata.
+    printf("\nUmidita' massima registrata: %d, nelle seguenti ore:\n", maxUmid);
+    for(i=0; i<DIM; i++){
+        if(vettMisure[i].umid == maxUmid){
+            printf("Ora %2d: U:%d T:%.2f\n", i+1, vettMisure[i].umid, vettMisure[i].temp);
+        }
+    }
     return 0;
 }
