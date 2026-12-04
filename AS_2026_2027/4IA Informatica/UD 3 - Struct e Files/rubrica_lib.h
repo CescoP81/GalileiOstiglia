@@ -1,0 +1,1 @@
+// contiene solo i prototipi e la struttura (Struct) che viene utilizzata dal programma
