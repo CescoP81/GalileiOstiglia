@@ -17,9 +17,13 @@
 #include <string.h>
 #include "rubrica_lib.c"
 
+#define DIM_RUBRICA 100
+
 int main(){
     int scelta;
     char junk;
+    Amico rubrica[DIM_RUBRICA];
+    int cntAmici;
 
     do{
         printf("--- MENU ---\n");
