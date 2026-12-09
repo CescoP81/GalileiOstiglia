@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #include "rubrica_lib.h"
 
 void inserisciAmico(Amico* _slot){
@@ -25,4 +26,21 @@ void visualizzaRubrica(int _DIM_RUBRICA, Amico _rubrica[_DIM_RUBRICA], int _cntA
         printf("%s %s %s %s\n", _rubrica[i].nome, _rubrica[i].cognome, _rubrica[i].dataNascita, _rubrica[i].paese);         
     }
     printf("--- --- ----\n");
+}
+
+int trovaAmicoCognome(int _DIM_RUBRICA, Amico _rubrica[_DIM_RUBRICA], int _cntAmici, char _src[]){
+    // richiede l'inclusione della <string.h> per usare strcmp()
+    int i;      //variabile per scorrere tutto il vettore di strutture (solo le celle occupate)
+    int cnt;    // contatore degli amici trovati con cognome _src
+
+    cnt = 0;
+    printf(" === Lista Amici: %s ===\n", _src);
+    for(i=0; i<_cntAmici; i++){
+        if(strcmp(_rubrica[i].cognome, _src) == 0){
+            printf("%s %s %s %s\n", _rubrica[i].nome, _rubrica[i].cognome, _rubrica[i].dataNascita, _rubrica[i].paese);
+            cnt++;
+        }
+    }
+
+    return cnt;
 }

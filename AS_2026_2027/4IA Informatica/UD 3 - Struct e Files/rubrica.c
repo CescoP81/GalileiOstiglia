@@ -23,6 +23,7 @@ int main(){
     int scelta;
     char junk;
     Amico rubrica[DIM_RUBRICA];
+    char srcCognome[21];
     int cntAmici;
 
     cntAmici = 0;
@@ -61,6 +62,10 @@ int main(){
             }
             case 3:{
                 printf("Scelta 3...\n");
+                printf("Cognome da ricerca: ");
+                scanf("%s", &srcCognome);
+                junk = getchar();
+                printf("Amici trovati: %d\n", trovaAmicoCognome(DIM_RUBRICA, rubrica, cntAmici, srcCognome));
                 break;
             }
             case 4:{
