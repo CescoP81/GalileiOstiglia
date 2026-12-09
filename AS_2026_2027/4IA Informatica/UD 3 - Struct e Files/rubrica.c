@@ -25,6 +25,7 @@ int main(){
     Amico rubrica[DIM_RUBRICA];
     int cntAmici;
 
+    cntAmici = 0;
     do{
         printf("--- MENU ---\n");
         printf("1 -> Inserimento nuovo amico.\n");
@@ -40,10 +41,21 @@ int main(){
         switch(scelta){
             case 1:{
                 printf("Scelta 1...\n");
+                // test se ho ancora slot liberi.
+                if(cntAmici < DIM_RUBRICA){
+                    inserisciAmico(&rubrica[cntAmici]);
+                    printf("Inserimento completato...\n");
+                    //printf("%s %s %s %s\n", rubrica[cntAmici].nome,rubrica[cntAmici].cognome, rubrica[cntAmici].dataNascita, rubrica[cntAmici].paese);
+                    cntAmici++;
+                }
+                else{
+                    printf("Spiacente, memoria easurita...\n");
+                }
                 break;
             }
             case 2:{
                 printf("Scelta 2...\n");
+                visualizzaRubrica(DIM_RUBRICA, rubrica, cntAmici);
                 break;
             }
             case 3:{
