@@ -17,3 +17,12 @@ void inserisciAmico(Amico* _slot){
     scanf("%s", &(_slot->paese));
     junk = getchar();
 }
+
+void visualizzaRubrica(int _DIM_RUBRICA, Amico _rubrica[_DIM_RUBRICA], int _cntAmici){
+    int i;
+    printf(" === Lista Amici ===\n");
+    for(i=0; i<_cntAmici; i++){
+        printf("%s %s %s %s\n", _rubrica[i].nome, _rubrica[i].cognome, _rubrica[i].dataNascita, _rubrica[i].paese);         
+    }
+    printf("--- --- ----\n");
+}

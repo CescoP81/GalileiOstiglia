@@ -17,7 +17,7 @@
 #include <string.h>
 #include "rubrica_lib.c"
 
-#define DIM_RUBRICA 100
+#define DIM_RUBRICA 50
 
 int main(){
     int scelta;
@@ -27,6 +27,7 @@ int main(){
 
     cntAmici = 0;
     do{
+        printf("Slot occupati %d di %d\n", cntAmici, DIM_RUBRICA);
         printf("--- MENU ---\n");
         printf("1 -> Inserimento nuovo amico.\n");
         printf("2 -> Lista degli amici\n");
