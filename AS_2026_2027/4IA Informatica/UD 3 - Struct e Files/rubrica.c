@@ -25,6 +25,7 @@ int main(){
     Amico rubrica[DIM_RUBRICA];
     char srcCognome[21];
     int cntAmici;
+    char data[6];
 
     cntAmici = 0;
     do{
@@ -42,7 +43,7 @@ int main(){
 
         switch(scelta){
             case 1:{
-                printf("Scelta 1...\n");
+                //printf("Scelta 1...\n");
                 // test se ho ancora slot liberi.
                 if(cntAmici < DIM_RUBRICA){
                     inserisciAmico(&rubrica[cntAmici]);
@@ -56,12 +57,12 @@ int main(){
                 break;
             }
             case 2:{
-                printf("Scelta 2...\n");
+                //printf("Scelta 2...\n");
                 visualizzaRubrica(DIM_RUBRICA, rubrica, cntAmici);
                 break;
             }
             case 3:{
-                printf("Scelta 3...\n");
+                //printf("Scelta 3...\n");
                 printf("Cognome da ricerca: ");
                 scanf("%s", &srcCognome);
                 junk = getchar();
