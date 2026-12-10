@@ -1,0 +1,42 @@
+## Contiene la documentazione del progetto
+- Schema ER della realtà.
+- file DDL.sql contenente la creazione delle tabelle
+- file DML.sql con una popolazione iniziale della realtà.
+- Eventuali altri appunti presi durante lo sviluppo - Vincoli imposti.
+---
+### mySQL
+- CREATE DATABASE [facoltativa]: per creare il database in cui inserire le tabelle.
+- CREATE TABLE: per creare le tabelle necessarie allo sviluppo della base di dati, file *DDL.sql*.
+- INSERT INTO: per inserire le prime righe di dati da file *DML.sql* e successivamente da PHP.
+- DELETE FROM: per cancellare un record da una tabella.
+- *UPDATE tabella SET campo=valore*: per aggiornare i dati presenti in una tabella.
+- SELECT: per interrogare una tabella ed ottenere dati.
+  - clausola WHERE: per impostare filtri sugli attributi tra tabelle.
+  - INNER JOIN [facoltativa sostituisce la WHERE tab1.FK=tab2.PK]: per sfruttare il rapporto tra PK e FK tra due tabelle
+  - clausola ORDER BY: per ordinare i risultati secondo un attributo.
+---
+### Boostrap v5.3.x - Elementi usati nel progetto
+- **container**: necessari per il layout della pagina.
+- **navbar**: per creare la barra di navigazione principale lato admin.
+- **link**: utilizzati per il menu secondario di ogni area (es. Nuova Città).
+- **row e col**: per incasellare su più colonne i dati, creare un grid layout.
+- **form**: maschere per l'inserimento dati.
+  - **form-control**: per l'inserimento di stringhe.
+  - **select**: campi *select* cioè tendine a scelta multipla, usati per gestire la scelta di città/sala/tipologia e relativa FK.
+  - **input hidden**: per impostare una scelta che verrà passata dal form.
+  - **button submit**: per richiamare la pagina indicata in *action=* nel form.
+- **modal [facoltativo]**: finestre a comparsa/scomparsa usate per le anteprime delle locandine lato admin.
+- **Icons [facoltativo]**: caricato il foglio di stile ed usate le icons per *abbellire* i bottoni di scelta.
+---
+### PHP
+- Creata una pagina di index generale in cui mostrare un riepilogo del database.
+- Creata una pagina specifica per ogni tabella del database, spettacolo e tipologia sono gestiti dalla stessa pagina.
+- Creato un file di libreria *common.php* inserito in *../include/* in cui è inserita la funzione per generare la navbar lato admin essendo comune a tutte le pagine.
+- **require(...)**: permette di richiamare un file esterno (es. la libreria *common.php*).
+- **echo**: per stampare codice HTML dinamicamente (es. una tabella dati).
+- **$_REQUEST[]**: vettore in cui vengono allocate le coppie chiave-valore derivanti da un form.
+- **switch-case**: usato per discriminare i vari valori di *scelta* che possono arrivare ad una pagina php.
+- **while** e **if-else**: stesso utilizzo del linguaggio C/C++.
+- **new mysqli**: usata per connettersi ad un database, creando un oggetto di tipo mysqli.
+- **prepared statement**: usato nelle query di *INSERT INTO* per evitare *sql injections*.
+- **fetch_assoc()**: usata per sfogliare i risultati derivanti da una query di *SELECT*.
