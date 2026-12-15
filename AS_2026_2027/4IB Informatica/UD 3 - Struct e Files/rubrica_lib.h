@@ -9,4 +9,3 @@ typedef struct{
     char cognome[25];
     DataNascita compleanno;
 }Amico;
-
