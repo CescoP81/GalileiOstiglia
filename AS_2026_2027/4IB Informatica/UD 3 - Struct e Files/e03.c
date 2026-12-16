@@ -24,6 +24,8 @@ int main(){
         printf("3 -> Ricerca per cognome\n");
         printf("4 -> Ricerca per giorno di nascita\n"),
         printf("5 -> Ricerca per compleanno\n");
+        printf("6 -> Export on file\n");
+        printf("7 -> Import from File\n");
         printf("0 -> USCITA\n");
         printf("Scelta: ");
         scanf("%d", &scelta);
@@ -112,6 +114,39 @@ int main(){
                     if((mmNascita == rubrica[i].compleanno.mese) && (ggNascita == rubrica[i].compleanno.giorno))
                         printf("%s %s %d/%d/%d \n", rubrica[i].cognome, rubrica[i].nome, rubrica[i].compleanno.giorno, rubrica[i].compleanno.mese, rubrica[i].compleanno.anno);    
                 }
+                break;
+            }
+            case 6:{
+                /*  scrittura dei dati su file binario 'rubrica.dat'
+                    Attenzione: ogni volta che il file viene scritto, viene distrutto e ri-creato, quindi si perde il contenuto precedente.
+                */
+                FILE *fp_out;
+                if(nr_amici != 0){
+                    fp_out = fopen("rubrica.dat", "w+");    // apro uno stream in scrittura "w di Write" a file e l'indirizzo iniziale è assegnato al puntatore fp_out
+
+                    for(i=0; i<nr_amici; i++){              // scrivo tutte le celle utilizzate del vettore nel file con fwrite consecutive.
+                        fwrite(&rubrica[i], sizeof(Amico), 1, fp_out);
+                    }
+
+                    fclose(fp_out);                         // chiudo lo stream a file, FONDAMENTALE PER NON PERDERLO!
+                }
+                break;
+            }
+            case 7:{
+                /*  Lettura delle informazioni da file binario 'rubrica.dat' 
+                    Attenzione: sovrascrive il vettore rubrica presente nel programma in esecuzione!
+                */
+                FILE *fp_in;
+                Amico tmp;
+                fp_in = fopen("rubrica.dat", "r");          // apro uno stream in lettura "r di Read" a file e l'indirizzo iniziale è assegnato al puntatore fp_out
+                
+                nr_amici = 0;
+                while(fread(&tmp, sizeof(Amico), 1, fp_in)){    // finche la fread mi ritorna un valore diverso da 0 ho letto qualcosa, quindi salvo nel vettore e incremento il nr_amici
+                    rubrica[nr_amici] = tmp;
+                    nr_amici++;
+                }
+                
+                fclose(fp_in);                              // chiudo lo stream a file aperto in precedenza.
                 break;
             }
             case 0:{
